@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>无刷电机与 FOC 原理入门 · 以汽车鼓风电机为例</title>
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <style>
+    body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+    .markdown-section { max-width: 900px; }
+    .markdown-section img {
+      display: block;
+      margin: 16px auto 6px;
+      max-width: 92%;
+      box-shadow: none;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+    }
+    .markdown-section h1 { font-weight: 700; }
+    .markdown-section blockquote {
+      border-left: 4px solid #d7262a;
+      background: #fafafa;
+      color: #333;
+    }
+    /* 图注：紧跟在图片后面的段落，以“图”开头时居中、变灰 */
+    .markdown-section p.img-caption {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-top: 0;
+    }
+    .sidebar { border-right: 1px solid #e8e8e8; }
+    .sidebar-nav li.active a { color: #d7262a; }
+    .markdown-section strong { color: #111; }
+    .tip { border-left-color: #d7262a; }
+    .katex { font-size: 1.05em; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    window.$docsify = {
+      name: '无刷电机与 FOC 原理入门',
+      repo: '',
+      loadSidebar: true,
+      subMaxLevel: 3,
+      auto2top: true,
+      homepage: 'README.md',
+      search: { placeholder: '搜索', noData: '没有结果', depth: 3 },
+      copyCode: { buttonText: '复制' },
+      pagination: { previousText: '上一章', nextText: '下一章' }
+    };
+  </script>
+  <script src="https://fastly.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://fastly.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://fastly.jsdelivr.net/npm/docsify-copy-code@2/dist/docsify-copy-code.js"></script>
+  <script src="https://fastly.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
+  <script src="https://fastly.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script>
+    window.$docsify = window.$docsify || {};
+    window.$docsify.plugins = (window.$docsify.plugins || []).concat([
+      // 公式支持：渲染前把 $...$ / $$...$$ 换成占位注释，渲染后再用 KaTeX 填回去，
+      // 避免 Markdown 把公式里的反斜杠、下划线吃掉。
+      function (hook) {
+        var store = {};
+        hook.beforeEach(function (md) {
+          store.math = [];
+          return md
+            .replace(/\$\$([\s\S]+?)\$\$/g, function (_, m) {
+              store.math.push({ tex: m.trim(), display: true });
+              return '<!--math' + (store.math.length - 1) + '-->';
+            })
+            .replace(/\$([^$\n]+?)\$/g, function (_, m) {
+              store.math.push({ tex: m.trim(), display: false });
+              return '<!--math' + (store.math.length - 1) + '-->';
+            });
+        });
+        hook.afterEach(function (html, next) {
+          var out = html.replace(/<!--math(\d+)-->/g, function (_, i) {
+            var k = store.math[+i];
+            if (!k) return '';
+            return katex.renderToString(k.tex, { throwOnError: false, displayMode: k.display });
+          });
+          next(out);
+        });
+      },
+      // 把紧跟图片之后、以“图”开头的段落自动变成图注
+      function (hook) {
+        hook.doneEach(function () {
+          document.querySelectorAll('.markdown-section p').forEach(function (p) {
+            var first = p.firstElementChild;
+            if (first && first.tagName === 'IMG') {
+              var next = p.nextElementSibling;
+              if (next && next.tagName === 'P' && /^图\s*\d/.test(next.textContent.trim())) {
+                next.classList.add('img-caption');
+              }
+            }
+          });
+        });
+      }
+    ]);
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+- 课程
+  - [首页 · 课程说明](README.md)
+  - [课时安排（90 分钟）](chapters/00-schedule.md)
+- 第一部分 · 电机为什么会转
+  - [1 一切的起点：拆开鼓风电机](chapters/01-teardown.md)
+  - [2 从有刷到无刷](chapters/02-brushed-vs-brushless.md)
+  - [3 让电机转起来：MOS 管与三相全桥](chapters/03-inverter.md)
+  - [4 六步换相：推一下、停一下](chapters/04-six-step.md)
+- 第二部分 · FOC 是怎么想的
+  - [5 为什么要 FOC：从方波到正弦](chapters/05-why-foc.md)
+  - [6 克拉克变换：三相降两相](chapters/06-clarke.md)
+  - [7 帕克变换：站到转子上看](chapters/07-park.md)
+  - [8 FOC 流程总结与三层闭环](chapters/08-foc-summary.md)
+- 第三部分 · 回到鼓风电机
+  - [9 关键物理量与鼓风机特性](chapters/09-physics.md)
+  - [10 原理与岗位：结构 / 材料 / CAE / 测试](chapters/10-your-job.md)
+  - [11 课后练习与进阶方向](chapters/11-exercises.md)
+- 附录
+  - [A 部署与维护说明](chapters/A-deploy.md)
